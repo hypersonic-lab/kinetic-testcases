@@ -149,14 +149,14 @@ solver = picmi.ElectrostaticSolver(
 ##########################
 
 uniform_plasma_elec = picmi.UniformDistribution(
-    density=n_se,  # number of electrons per m^3
+    density=source_n,  # number of electrons per m^3
     rms_velocity=[vth_e] * 3, # rms velocity in m/s
     lower_bound=[zmin]*3,
     upper_bound=[zmax-2*lDe]*3,
 )
 
 uniform_plasma_ion = picmi.UniformDistribution(
-    density=n_se,  # number of electrons per m^3
+    density=source_n,  # number of electrons per m^3
     rms_velocity=[vth_i] * 3, # rms velocity in m/s
     directed_velocity=[vm_i]*3, # m/s
     lower_bound=[zmin]*3,
