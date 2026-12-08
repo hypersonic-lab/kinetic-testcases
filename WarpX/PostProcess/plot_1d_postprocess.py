@@ -42,6 +42,8 @@ def plot_1d_postprocess():
                     split_tmp = processed_line.split('=')
                     split_tmp2 = split_tmp[-1].split()
                     for s in split_tmp2:
+                        if 'none' in s:
+                            continue
                         fields.append(s)
                     #diagnostic_names.append(splot_tmp)
                 # You can assign parts of the line to variables here
@@ -60,7 +62,8 @@ def plot_1d_postprocess():
 
 
     if len(sys.argv) > 2:
-        diagnostic_names = sys.argv[2]
+        diagnostic_names = [sys.argv[2]]
+        print(diagnostic_names[0])
     
     for s in diaglist:
         # Check if starts with diagnostics name (not some other file)
