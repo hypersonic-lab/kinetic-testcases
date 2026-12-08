@@ -265,27 +265,27 @@ coul_ee = picmi.CoulombCollisions(
 )
 mex = picmi.MCCCollisions(
     name="mex", species=ions, background_density=background_density, background_temperature=T_e, background_mass=m_no,
-    scattering_processes = {"elastic": {"cross_section": "/home/obrienf/cross_sections/N2/N2_momentum_exchange.dat"}}
+    scattering_processes = {"elastic": {"cross_section": "../../Collision_Cross_Sections/N2/N2_momentum_exchange.dat"}}
 )
 cex = picmi.MCCCollisions(
     name="cex", species=ions, background_density=background_density, background_temperature=T_e, background_mass=m_no,
-    scattering_processes = {"charge_exchange": {"cross_section": "/home/obrienf/cross_sections/N2/N2_charge_exchange.dat"}}
+    scattering_processes = {"charge_exchange": {"cross_section": "../../Collision_Cross_Sections/N2/N2_charge_exchange.dat"}}
 )
 ele_scat = picmi.MCCCollisions(
     name="ele_scat", species=electrons, background_density=background_density, background_temperature=T_e, background_mass=m_no,
-    scattering_processes = {"elastic": {"cross_section": "/home/obrienf/cross_sections/N2/N2_electron_scattering_total.dat"}}
+    scattering_processes = {"elastic": {"cross_section": "../../Collision_Cross_Sections/N2/N2_electron_scattering_total.dat"}}
 )
 see_scat = picmi.MCCCollisions(
     name="see_scat", species=sees, background_density=background_density, background_temperature=T_e, background_mass=m_no,
-    scattering_processes = {"elastic": {"cross_section": "/home/obrienf/cross_sections/N2/N2_electron_scattering_total.dat"}}
+    scattering_processes = {"elastic": {"cross_section": "../../Collision_Cross_Sections/N2/N2_electron_scattering_total.dat"}}
 )
 dr = picmi.DSMCCollisions(
     name = "dr", species=[ions, electrons], product_species=[neut, neut],
-    scattering_processes={'two_product_reaction': {"cross_section": "/home/obrienf/cross_sections/N2/N2_ion_electron_diss_recombination.dat", "energy": -4.0}}
+    scattering_processes={'two_product_reaction': {"cross_section": "../../Collision_Cross_Sections/N2/N2_ion_electron_diss_recombination.dat", "energy": -4.0}}
 )
 dr2 = picmi.DSMCCollisions(
     name = "dr2", species=[ions, sees], product_species=[neut, neut],
-    scattering_processes={'two_product_reaction': {"cross_section": "/home/obrienf/cross_sections/N2/N2_ion_electron_diss_recombination.dat", "energy": -4.0}}
+    scattering_processes={'two_product_reaction': {"cross_section": "../../Collision_Cross_Sections/N2/N2_ion_electron_diss_recombination.dat", "energy": -4.0}}
 )
 
 
