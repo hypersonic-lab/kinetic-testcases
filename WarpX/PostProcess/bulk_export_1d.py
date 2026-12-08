@@ -19,10 +19,10 @@ def get_diag_prefixes(this_case_inputs = './warp_used_inputs'):
         with open(this_case_inputs, 'r') as file:
             for line in file:
                 processed_line = line.strip()
-                if '.diag_type = TimeAveraged' in processed_line:
+                if '.diag_type' in processed_line and 'TimeAveraged' in processed_line:
                     split_tmp = processed_line.split('.')
                     diag_timeAveraged = split_tmp[0]
-                if '.diag_type = BoundaryScraping' in processed_line:
+                if '.diag_type' in processed_line and 'BoundaryScraping' in processed_line:
                     split_tmp = processed_line.split('.')
                     diag_scraping = split_tmp[0]
     except FileNotFoundError:
